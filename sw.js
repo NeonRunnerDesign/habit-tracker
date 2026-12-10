@@ -1,4 +1,4 @@
-const CACHE_NAME = 'neon-habit-pwa-v1';
+const CACHE_NAME = 'neon-habit-pwa-v2';
 
 const APP_SHELL = [
   './',

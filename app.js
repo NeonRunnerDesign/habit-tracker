@@ -1614,8 +1614,11 @@
     let deferredPrompt = null;
 
     const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     if (isStandalone && installHint) {
       installHint.textContent = 'Running in installed standalone app mode.';
+    } else if (isIOS && installBtn) {
+      installBtn.hidden = false;
     }
 
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
@@ -1636,17 +1639,20 @@
 
     if (installBtn) {
       installBtn.addEventListener('click', async () => {
-        if (!deferredPrompt) return;
-        deferredPrompt.prompt();
-        try {
-          const choice = await deferredPrompt.userChoice;
-          if (choice && choice.outcome === 'accepted') {
-            installBtn.hidden = true;
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          try {
+            const choice = await deferredPrompt.userChoice;
+            if (choice && choice.outcome === 'accepted') {
+              installBtn.hidden = true;
+            }
+          } catch {
+            // ignore prompt dismissal errors
           }
-        } catch {
-          // ignore prompt dismissal errors
+          deferredPrompt = null;
+        } else if (isIOS) {
+          showToast('In Safari: tap Share (↑) → Add to Home Screen');
         }
-        deferredPrompt = null;
       });
     }
 

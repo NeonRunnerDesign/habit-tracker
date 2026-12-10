@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>NEON//HABIT — Personal Habit Tracker</title>
+  <meta name="description" content="Personal habit tracker with streaks, check-in notes, to-do list, weather HUD, and weekly/monthly/annual analytics." />
+  <meta name="theme-color" content="#06080f" id="meta-theme-color" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="NEON//HABIT" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Serif:wght@500;700&family=Orbitron:wght@500;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="cyber-grid-bg" aria-hidden="true"></div>
+  <div class="scanline-overlay" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"></div>
+        <div>
+          <h1 class="brand-title">NEON<span class="accent-slash">//</span>HABIT</h1>
+          <p class="brand-sub">PERSONAL STREAK TELEMETRY</p>
+        </div>
+      </div>
+
+      <nav class="view-tabs" role="tablist" aria-label="Progress Views">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-view="daily">
+          <span class="tab-dot"></span>Daily
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-view="weekly">
+          <span class="tab-dot"></span>Weekly
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-view="monthly">
+          <span class="tab-dot"></span>Monthly
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-view="annual">
+          <span class="tab-dot"></span>Annual
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="btn-install-app" class="btn btn-ghost btn-install" title="Install app to your home screen" hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><polyline points="7 10 12 15 17 10"/><rect x="4" y="17" width="16" height="4" rx="1"/></svg>
+          <span>Install</span>
+        </button>
+        <button id="btn-settings" class="btn btn-ghost" title="App settings & themes">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </button>
+        <button id="btn-backup" class="btn btn-ghost" title="Export or import your saved progress">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Data</span>
+        </button>
+        <button id="btn-add-habit" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>Add Habit</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Live Time & Weather HUD -->
+    <section class="telemetry-hud" aria-label="Local Time and Weather">
+      <div class="hud-clock">
+        <span class="live-pulse" aria-hidden="true"></span>
+        <span id="hud-time" class="hud-time">--:--:--</span>
+        <span class="hud-divider" aria-hidden="true">//</span>
+        <span id="hud-date" class="hud-date">---</span>
+      </div>
+
+      <div class="hud-weather">
+        <span id="weather-icon" class="weather-icon" aria-hidden="true">◈</span>
+        <span id="weather-temp" class="weather-temp">--°</span>
+        <span id="weather-desc" class="weather-desc">Syncing weather...</span>
+        <span id="weather-range" class="weather-range"></span>
+        <button type="button" id="btn-weather-location" class="hud-pill" title="Set city or use current location">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span id="weather-city">Set Location</span>
+        </button>
+        <button type="button" id="btn-weather-unit" class="hud-pill hud-pill-unit" title="Toggle Celsius / Fahrenheit">°C</button>
+        <button type="button" id="btn-weather-refresh" class="hud-icon-btn" title="Refresh weather" aria-label="Refresh weather">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Summary Telemetry Strip -->
+    <section class="stats-strip" aria-label="Key Metrics">
+      <div class="stat-card">
+        <span class="stat-label">TODAY'S SYNC</span>
+        <div class="stat-value-row">
+          <span id="stat-today-pct" class="stat-value cyan">0%</span>
+          <span id="stat-today-count" class="stat-meta">0 / 0</span>
+        </div>
+        <div class="progress-track">
+          <div id="stat-today-bar" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">TOP ACTIVE STREAK</span>
+        <div class="stat-value-row">
+          <span id="stat-top-streak" class="stat-value magenta">0d</span>
+          <span id="stat-top-streak-name" class="stat-meta">—</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">7-DAY CONSISTENCY</span>
+        <div class="stat-value-row">
+          <span id="stat-week-pct" class="stat-value lime">0%</span>
+          <span id="stat-week-count" class="stat-meta">0 logs</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">ALL-TIME CHECK-INS</span>
+        <div class="stat-value-row">
+          <span id="stat-total-logs" class="stat-value violet">0</span>
+          <span id="stat-active-habits" class="stat-meta">0 habits</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main View Container -->
+    <main class="main-content">
+      <!-- DAILY VIEW -->
+      <section id="view-daily" class="view-panel active" role="tabpanel">
+        <div class="panel-header">
+          <div class="date-navigator">
+            <button id="daily-prev" class="icon-btn" aria-label="Previous day">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <div class="date-display">
+              <h2 id="daily-date-label" class="panel-title">Today</h2>
+              <span id="daily-date-sub" class="panel-subtitle"></span>
+            </div>
+            <button id="daily-next" class="icon-btn" aria-label="Next day">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+            <button id="daily-today" class="btn btn-xs btn-ghost">Today</button>
+          </div>
+          <div class="daily-header-right">
+            <label class="cyber-toggle" title="Prompt to add a note whenever you tick off a habit">
+              <input id="toggle-note-prompt" type="checkbox" checked />
+              <span class="cyber-toggle-track"></span>
+              <span class="cyber-toggle-label">NOTE ON TICK</span>
+            </label>
+            <div class="panel-hint mono">Click a habit to toggle</div>
+          </div>
+        </div>
+
+        <div class="daily-dashboard">
+          <div class="daily-main">
+            <div id="daily-habit-list" class="habit-list"></div>
+          </div>
+
+          <aside class="daily-sidebar" aria-label="Calendar and To-Do List">
+            <!-- Front-page Monthly Calendar -->
+            <div class="side-card">
+              <div class="side-card-header">
+                <h3 id="front-cal-title" class="side-card-title">MONTH</h3>
+                <div class="mini-nav">
+                  <button type="button" id="front-cal-prev" class="mini-nav-btn" aria-label="Previous month">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
+                  </button>
+                  <button type="button" id="front-cal-next" class="mini-nav-btn" aria-label="Next month">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="mini-cal-weekdays">
+                <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+              </div>
+              <div id="front-cal-grid" class="mini-cal-grid"></div>
+            </div>
+
+            <!-- Simple To-Do List -->
+            <div class="side-card">
+              <div class="side-card-header">
+                <h3 class="side-card-title">TO-DO LIST</h3>
+                <div class="todo-header-meta">
+                  <span id="todo-count" class="todo-count mono">0/0</span>
+                  <button type="button" id="todo-clear-done" class="btn-link" hidden>Clear done</button>
+                </div>
+              </div>
+
+              <form id="todo-form" class="todo-form">
+                <input id="todo-input" type="text" placeholder="Add a quick task..." maxlength="120" autocomplete="off" />
+                <button type="submit" class="todo-add-btn" aria-label="Add task">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </button>
+              </form>
+
+              <ul id="todo-list" class="todo-list"></ul>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- WEEKLY VIEW -->
+      <section id="view-weekly" class="view-panel" role="tabpanel">
+        <div class="panel-header">
+          <div class="date-navigator">
+            <button id="weekly-prev" class="icon-btn" aria-label="Previous week">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <div class="date-display">
+              <h2 id="weekly-range-label" class="panel-title">This Week</h2>
+              <span id="weekly-summary-sub" class="panel-subtitle"></span>
+            </div>
+            <button id="weekly-next" class="icon-btn" aria-label="Next week">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+            <button id="weekly-current" class="btn btn-xs btn-ghost">This Week</button>
+          </div>
+          <div class="panel-hint mono">Toggle any day in the matrix</div>
+        </div>
+
+        <div id="weekly-matrix-wrap" class="matrix-wrap"></div>
+      </section>
+
+      <!-- MONTHLY VIEW -->
+      <section id="view-monthly" class="view-panel" role="tabpanel">
+        <div class="panel-header">
+          <div class="date-navigator">
+            <button id="monthly-prev" class="icon-btn" aria-label="Previous month">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <div class="date-display">
+              <h2 id="monthly-label" class="panel-title">Month</h2>
+              <span id="monthly-summary-sub" class="panel-subtitle"></span>
+            </div>
+            <button id="monthly-next" class="icon-btn" aria-label="Next month">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+            <button id="monthly-current" class="btn btn-xs btn-ghost">This Month</button>
+          </div>
+
+          <div class="filter-group">
+            <label for="monthly-habit-filter" class="filter-label">HABIT</label>
+            <select id="monthly-habit-filter" class="cyber-select"></select>
+          </div>
+        </div>
+
+        <div class="monthly-layout">
+          <div class="calendar-card">
+            <div class="calendar-weekdays">
+              <span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span>
+            </div>
+            <div id="monthly-grid" class="calendar-grid"></div>
+          </div>
+
+          <aside class="monthly-sidebar">
+            <h3 class="sidebar-title">MONTHLY BREAKDOWN</h3>
+            <div id="monthly-habit-stats" class="breakdown-list"></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ANNUAL VIEW -->
+      <section id="view-annual" class="view-panel" role="tabpanel">
+        <div class="panel-header">
+          <div class="date-navigator">
+            <button id="annual-prev" class="icon-btn" aria-label="Previous year">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <div class="date-display">
+              <h2 id="annual-label" class="panel-title">2026</h2>
+              <span id="annual-summary-sub" class="panel-subtitle"></span>
+            </div>
+            <button id="annual-next" class="icon-btn" aria-label="Next year">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+            <button id="annual-current" class="btn btn-xs btn-ghost">This Year</button>
+          </div>
+
+          <div class="filter-group">
+            <label for="annual-habit-filter" class="filter-label">HABIT</label>
+            <select id="annual-habit-filter" class="cyber-select"></select>
+          </div>
+        </div>
+
+        <div class="annual-heatmap-card">
+          <div class="card-top-row">
+            <h3 class="card-heading">365-DAY ACTIVITY MATRIX</h3>
+            <div class="heatmap-legend">
+              <span>Less</span>
+              <span class="legend-cell lvl-0"></span>
+              <span class="legend-cell lvl-1"></span>
+              <span class="legend-cell lvl-2"></span>
+              <span class="legend-cell lvl-3"></span>
+              <span class="legend-cell lvl-4"></span>
+              <span>More</span>
+            </div>
+          </div>
+          <div class="heatmap-scroll">
+            <div id="annual-month-labels" class="heatmap-month-labels"></div>
+            <div id="annual-heatmap" class="annual-heatmap"></div>
+          </div>
+        </div>
+
+        <div class="annual-bottom-grid">
+          <div class="annual-chart-card">
+            <h3 class="card-heading">MONTHLY COMPLETION RATE</h3>
+            <div id="annual-bars" class="monthly-bars"></div>
+          </div>
+
+          <div class="annual-leaderboard-card">
+            <h3 class="card-heading">ANNUAL HABIT PERFORMANCE</h3>
+            <div id="annual-habit-list" class="breakdown-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add / Edit Habit Modal -->
+  <div id="habit-modal" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="habit-modal-title">
+      <div class="modal-header">
+        <h2 id="habit-modal-title" class="modal-title">NEW HABIT</h2>
+        <button id="habit-modal-close" class="icon-btn" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="habit-form" class="modal-body">
+        <input type="hidden" id="habit-id" />
+        <div class="form-field">
+          <label for="habit-name">HABIT NAME</label>
+          <input id="habit-name" type="text" placeholder="e.g. Morning Run, Read 20 Pages, Hydrate" maxlength="60" required />
+        </div>
+        <div class="form-field">
+          <label for="habit-category">TAG / CATEGORY</label>
+          <input id="habit-category" type="text" placeholder="e.g. Health, Focus, Mind, Fitness" maxlength="24" />
+        </div>
+        <div class="form-field">
+          <label>NEON ACCENT</label>
+          <div id="color-picker" class="color-picker" role="radiogroup" aria-label="Habit accent color">
+            <button type="button" class="color-swatch active" data-color="cyan" aria-label="Cyber Cyan"></button>
+            <button type="button" class="color-swatch" data-color="magenta" aria-label="Neon Magenta"></button>
+            <button type="button" class="color-swatch" data-color="lime" aria-label="Acid Lime"></button>
+            <button type="button" class="color-swatch" data-color="violet" aria-label="Electric Violet"></button>
+            <button type="button" class="color-swatch" data-color="amber" aria-label="Solar Amber"></button>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="habit-cancel" class="btn btn-ghost">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Habit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Check-in Note Modal -->
+  <div id="note-modal" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="note-modal-title">
+      <div class="modal-header">
+        <div>
+          <h2 id="note-modal-title" class="modal-title">CHECK-IN NOTE</h2>
+          <p id="note-modal-meta" class="modal-sub-meta"></p>
+        </div>
+        <button id="note-modal-close" class="icon-btn" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="note-form" class="modal-body">
+        <input type="hidden" id="note-habit-id" />
+        <input type="hidden" id="note-date-key" />
+        <div class="form-field">
+          <label for="note-text">LOG NOTE (OPTIONAL)</label>
+          <textarea id="note-text" rows="4" maxlength="400" placeholder="How did it go? Add a quick reflection, metric, or highlight..."></textarea>
+        </div>
+        <div class="modal-footer modal-footer-between">
+          <button type="button" id="note-clear" class="btn btn-xs btn-danger" hidden>Clear Note</button>
+          <div class="modal-footer-right">
+            <button type="button" id="note-skip" class="btn btn-ghost">Skip</button>
+            <button type="submit" class="btn btn-primary">Save Note</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Weather Location Modal -->
+  <div id="weather-modal" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="weather-modal-title">
+      <div class="modal-header">
+        <h2 id="weather-modal-title" class="modal-title">WEATHER LOCATION</h2>
+        <button id="weather-modal-close" class="icon-btn" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="weather-form" class="modal-body">
+        <div class="form-field">
+          <label for="weather-city-input">CITY NAME</label>
+          <input id="weather-city-input" type="text" placeholder="e.g. Tokyo, London, New York, Sydney" maxlength="80" />
+        </div>
+        <div class="modal-footer modal-footer-between">
+          <button type="button" id="btn-weather-gps" class="btn btn-xs btn-ghost">Use My Location</button>
+          <div class="modal-footer-right">
+            <button type="button" id="weather-cancel" class="btn btn-ghost">Cancel</button>
+            <button type="submit" class="btn btn-primary">Update</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Settings & Theme Modal -->
+  <div id="settings-modal" class="modal-backdrop" hidden>
+    <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+      <div class="modal-header">
+        <div>
+          <h2 id="settings-modal-title" class="modal-title">SETTINGS & THEMES</h2>
+          <p class="modal-sub-meta">Personalize the look & behavior of your tracker</p>
+        </div>
+        <button id="settings-modal-close" class="icon-btn" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="settings-section">
+          <span class="settings-section-label">APPEARANCE THEME</span>
+          <div id="theme-grid" class="theme-grid" role="radiogroup" aria-label="Choose app theme">
+            <button type="button" class="theme-option active" data-theme-choice="cyberpunk">
+              <div class="theme-preview">
+                <span class="tp-swatch" style="background:#06080f;border:1px solid #00f0ff"></span>
+                <span class="tp-swatch" style="background:#00f0ff"></span>
+                <span class="tp-swatch" style="background:#ff2a85"></span>
+                <span class="tp-swatch" style="background:#b8ff00"></span>
+              </div>
+              <div class="theme-meta">
+                <span class="theme-name">Cyberpunk Neon</span>
+                <span class="theme-desc">Dark obsidian & electric neon</span>
+              </div>
+            </button>
+
+            <button type="button" class="theme-option" data-theme-choice="star-trek">
+              <div class="theme-preview">
+                <span class="tp-swatch" style="background:#000000;border:1px solid #ff9900"></span>
+                <span class="tp-swatch" style="background:#ff9900"></span>
+                <span class="tp-swatch" style="background:#cc99cc"></span>
+                <span class="tp-swatch" style="background:#9999ff"></span>
+              </div>
+              <div class="theme-meta">
+                <span class="theme-name">Star Trek</span>
+                <span class="theme-desc">LCARS starship computer console</span>
+              </div>
+            </button>
+
+            <button type="button" class="theme-option" data-theme-choice="zen-garden">
+              <div class="theme-preview">
+                <span class="tp-swatch" style="background:#f3efe6;border:1px solid #b5ab99"></span>
+                <span class="tp-swatch" style="background:#4d6b53"></span>
+                <span class="tp-swatch" style="background:#c85a32"></span>
+                <span class="tp-swatch" style="background:#7a9a7e"></span>
+              </div>
+              <div class="theme-meta">
+                <span class="theme-name">Japanese Zen Garden</span>
+                <span class="theme-desc">Raked sand, moss & warm stone</span>
+              </div>
+            </button>
+
+            <button type="button" class="theme-option" data-theme-choice="pastel">
+              <div class="theme-preview">
+                <span class="tp-swatch" style="background:#fdf7ff;border:1px solid #e5d4f5"></span>
+                <span class="tp-swatch" style="background:#4ecdc4"></span>
+                <span class="tp-swatch" style="background:#ff85a1"></span>
+                <span class="tp-swatch" style="background:#8b80f9"></span>
+              </div>
+              <div class="theme-meta">
+                <span class="theme-name">Pastel Colours</span>
+                <span class="theme-desc">Soft mint, blossom & lavender</span>
+              </div>
+            </button>
+
+            <button type="button" class="theme-option" data-theme-choice="paper-craft">
+              <div class="theme-preview">
+                <span class="tp-swatch" style="background:#efe6d5;border:1px solid #2e2924"></span>
+                <span class="tp-swatch" style="background:#2563eb"></span>
+                <span class="tp-swatch" style="background:#e85d4a"></span>
+                <span class="tp-swatch" style="background:#2f855a"></span>
+              </div>
+              <div class="theme-meta">
+                <span class="theme-name">Paper Craft</span>
+                <span class="theme-desc">Layered cardstock & tactile ink</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <div class="settings-section settings-row">
+          <div>
+            <span class="settings-section-label">CHECK-IN NOTES</span>
+            <p class="settings-row-desc">Ask to add a note each time you tick off a habit</p>
+          </div>
+          <label class="cyber-toggle">
+            <input id="settings-note-prompt" type="checkbox" checked />
+            <span class="cyber-toggle-track"></span>
+          </label>
+        </div>
+
+        <div class="settings-section settings-row">
+          <div>
+            <span class="settings-section-label">INSTALL AS APP (PWA)</span>
+            <p id="pwa-install-hint" class="settings-row-desc">Install on Android/Desktop via browser menu, or on iPhone via Share → Add to Home Screen.</p>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="settings-done" class="btn btn-primary">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Data Backup / Restore Modal -->
+  <div id="data-modal" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="data-modal-title">
+      <div class="modal-header">
+        <h2 id="data-modal-title" class="modal-title">DATA SYNC & BACKUP</h2>
+        <button id="data-modal-close" class="icon-btn" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">
+          Your progress is automatically saved in this browser's local storage. Export a JSON snapshot anytime to back up your history or transfer it to another device.
+        </p>
+        <div class="data-actions">
+          <button id="btn-export-json" class="btn btn-primary full-width">Export Progress (.json)</button>
+          <label class="btn btn-ghost full-width file-upload-btn">
+            Import Progress (.json)
+            <input id="input-import-json" type="file" accept="application/json,.json" hidden />
+          </label>
+          <button id="btn-reset-demo" class="btn btn-ghost full-width">Load Sample Data</button>
+          <button id="btn-clear-all" class="btn btn-danger full-width">Wipe All Data</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
